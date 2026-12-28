@@ -20,13 +20,13 @@ export default defineConfig({
       writeBundle({ dir }, bundle) {
         if (!dir) return;
         const assets = [
-          "/index.html", "/manifest.webmanifest", "/icon.svg", "/icon-192.png", "/icon-512.png",
+          "/", "/manifest.webmanifest", "/icon.svg", "/icon-192.png", "/icon-512.png",
           ...Object.keys(bundle).filter(file => /\.(js|css|woff2)$/.test(file)).map(file => "/" + file),
         ];
         const file = path.join(dir, "sw.js");
         const source = readFileSync(file, "utf8").replace("/* precache */ []", JSON.stringify(assets));
         const hash = createHash("sha256").update(source);
-        for (const asset of assets) hash.update(readFileSync(path.join(dir, asset)));
+        for (const asset of assets) hash.update(readFileSync(path.join(dir, asset === "/" ? "/index.html" : asset)));
         writeFileSync(file, source.replace("BUILD_ID", hash.digest("hex").slice(0, 16)));
       },
     },
