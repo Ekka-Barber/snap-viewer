@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 60" fill="none" aria-label="SnapViewer">
+  <g stroke="#ffde72" stroke-width="5" stroke-linecap="round">
+    <path d="M9 14 4 42q-1 6 5 7M20 8 14 45q-1 7 6 8"/>
+    <rect x="27" y="6" width="31" height="48" rx="7" transform="rotate(9 42 30)"/>
+  </g>
+  <path d="M39 21 51 31 36 38Z" fill="#ffde72"/>
+</svg>

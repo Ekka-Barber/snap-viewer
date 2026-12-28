@@ -1,0 +1,5 @@
+{
+  "entry": ["src/main.tsx", "src/hooks/use-toast.ts", "src/components/ui/**/*.{ts,tsx}", "public/sw.js", "supabase/functions/*/{index,test}.ts"],
+  "project": ["src/**/*.{ts,tsx,css}", "supabase/functions/**/*.ts", "*.config.{js,ts}"],
+  "ignoreBinaries": ["supabase"]
+}

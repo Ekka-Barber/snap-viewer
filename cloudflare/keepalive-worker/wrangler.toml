@@ -1,0 +1,11 @@
+# SnapViewer keep-alive worker: keeps the Free-plan Supabase project from being
+# paused for inactivity (see worker.js). Secrets: SUPABASE_URL, SUPABASE_ANON_KEY.
+name = "snapviewer-keepalive"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[observability]
+enabled = true
+
+[triggers]
+crons = ["23 */6 * * *"]
