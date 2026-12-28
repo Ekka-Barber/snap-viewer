@@ -1,14 +1,15 @@
 import { extractProfile } from "./profile.ts";
 
 const origins = new Set([
-  "https://snap-viewer.pages.dev",
+  "https://snap-viewer.alazizi-255.workers.dev",
   "http://localhost:8080",
   "http://127.0.0.1:8080",
   "http://localhost:4173",
   "http://127.0.0.1:4173",
 ]);
-// Preview deployments live on <id>.snap-viewer.pages.dev.
-const previewOrigin = /^https:\/\/[a-z0-9-]+\.snap-viewer\.pages\.dev$/;
+// Preview deployments live on <id>-snap-viewer.alazizi-255.workers.dev.
+const previewOrigin =
+  /^https:\/\/[a-z0-9]+-snap-viewer\.alazizi-255\.workers\.dev$/;
 const maxBytes = 4 * 1024 * 1024;
 const cache = new Map<string, { until: number; json: string }>();
 let resetAt = 0;
@@ -42,7 +43,8 @@ export async function handle(req: Request, keys: string[], upstream = fetch) {
     return new Response(null, { status: 403 });
   }
   const headers = {
-    "Access-Control-Allow-Origin": origin ?? "https://snap-viewer.pages.dev",
+    "Access-Control-Allow-Origin": origin ??
+      "https://snap-viewer.alazizi-255.workers.dev",
     "Access-Control-Allow-Headers": "apikey, cache-control, pragma",
     "Access-Control-Allow-Methods": "GET, OPTIONS",
     "Vary": "Origin",

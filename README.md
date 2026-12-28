@@ -4,10 +4,10 @@
 
 **A fast, private, phone-first web app for viewing public Snapchat stories.**
 
-[![Live demo](https://img.shields.io/website?url=https%3A%2F%2Fsnap-viewer.pages.dev&label=live%20demo&style=flat-square)](https://snap-viewer.pages.dev)
+[![Live demo](https://img.shields.io/website?url=https%3A%2F%2Fsnap-viewer.alazizi-255.workers.dev&label=live%20demo&style=flat-square)](https://snap-viewer.alazizi-255.workers.dev)
 [![Checks](https://github.com/Ekka-Barber/snap-viewer/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Ekka-Barber/snap-viewer/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F38020?logo=cloudflarepages&logoColor=white&style=flat-square)](https://pages.cloudflare.com/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?logo=cloudflareworkers&logoColor=white&style=flat-square)](https://workers.cloudflare.com/)
 
 [![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black&style=flat-square)](https://react.dev/)
 [![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white&style=flat-square)](https://vite.dev/)
@@ -99,15 +99,15 @@ Deploy `supabase/functions/cors-proxy` with the Supabase CLI or platform. Set on
 
 ## Deployment
 
-The app is static and deploys to any HTTPS host. It runs on [Cloudflare Pages](https://pages.cloudflare.com/):
+The app is static and deploys to any HTTPS host. It runs on [Cloudflare Workers](https://workers.cloudflare.com/) with static assets:
 
 | Setting | Value |
 | :--- | :--- |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
 | Environment variables | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
 
-`public/_redirects` provides the index fallback for client-side routes, and Vite injects the build's asset list into the service worker so only the app shell is cached.
+`wrangler.jsonc` serves `dist/` and answers unknown paths with `index.html`, so client-side routes work. Vite injects the build's asset list into the service worker, which caches only the app shell. To deploy from a terminal, run `npm run build` and then `npx wrangler deploy`.
 
 ## Keyboard shortcuts
 
