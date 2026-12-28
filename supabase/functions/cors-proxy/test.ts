@@ -67,7 +67,7 @@ Deno.test("only GET by username, approved origins and a matching project key", a
   check(
     (await call("username=nba", "test", "https://other.test")).status === 403,
   );
-  const preview = "https://a1b2c3d4-snap-viewer.alazizi-255.workers.dev";
+  const preview = "https://a1b2c3d4.snap-viewer.pages.dev";
   check(
     (await call("username=nba", "test", preview, "OPTIONS")).status === 204,
   );
