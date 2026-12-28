@@ -106,7 +106,7 @@ The app is static and deploys to any HTTPS host. It runs on [Cloudflare Pages](h
 | Build output directory | `dist` |
 | Environment variables | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
 
-`public/_redirects` provides the index fallback for client-side routes, and Vite injects the build's asset list into the service worker so only the app shell is cached. To deploy from a terminal, run `npm run build` and then `npx wrangler pages deploy dist`.
+`public/_redirects` provides the index fallback for client-side routes, and Vite injects the build's asset list into the service worker so only the app shell is cached. The project is connected to this repository: every push to `main` builds and deploys production, and pull requests get preview deployments, which the Edge Function allow-list accepts. To deploy from a terminal, run `npm run build` and then `npx wrangler pages deploy dist`.
 
 ## Keyboard shortcuts
 
