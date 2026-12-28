@@ -42,7 +42,7 @@ components:
   search-hover: {backgroundColor: "{colors.gold-hover}"}
   search-pressed: {backgroundColor: "{colors.gold-pressed}"}
   compact-search: {backgroundColor: "{colors.gold}", textColor: "{colors.ink}", rounded: "{rounded.radius}", typography: "{typography.compact-action}"}
-  save: {backgroundColor: "{colors.gold}", textColor: "{colors.ink}", rounded: "{rounded.radius}", typography: "{typography.compact-action}", padding: "0 .5rem"}
+  save: {backgroundColor: "transparent", textColor: "#ffffff", size: "48px"}
   library: {textColor: "{colors.warm-white}", typography: "{typography.disclosure}"}
   bookmark: {textColor: "{colors.warm-white}"}
   bookmark-pressed: {textColor: "{colors.gold}"}
@@ -66,13 +66,13 @@ Once a profile opens, the photographs take up the width of the screen. In playba
 
 - Warm white text on charcoal.
 - One yellow action in the foreground.
-- Close-set portrait previews and an uncropped player.
+- Close-set portrait previews and an edge-to-edge player with a fit option.
 
 ## Colors
 
 ### Primary
 
-Butter yellow (`gold`) marks Search, Save snap, the frame symbol, keyboard focus and selected states. The button label uses dark `ink`. Hover lightens the fill and pressing deepens it.
+Butter yellow (`gold`) marks Search, the frame symbol, keyboard focus and selected states. The button label uses dark `ink`. Hover lightens the fill and pressing deepens it.
 
 **The One Action Rule.** Give the filled yellow button to the main task in the active view. Keep navigation and bookmark controls bare.
 
@@ -99,13 +99,13 @@ Results use up to 64rem. Three portrait columns run within .375rem of each phone
 
 ## Elevation & Depth
 
-Surface color separates controls without shadows. The modal dims the surrounding gallery with `rgb(5 5 4 / .94)`. A fade to 85% black at the foot of a video preview keeps its white duration legible.
+Surface color separates controls without shadows. The player fills the viewport. Top and bottom fades keep controls readable. A fade to 85% black at the foot of a video preview keeps its white duration legible.
 
-**The Whole Frame Rule.** Fill the preview with a crop. Fit the complete snap inside the black playback area.
+**The Whole Frame Rule.** Fill the preview with a crop. Fill the screen in playback and offer a fit control to see the complete snap.
 
 ## Shapes
 
-Search, its input and Save snap share the same rounded corners. Previews use a tighter curve below 640px and the control radius above it. Avatars are circular. Only the inset player has rounded corners.
+Search and its input share the same rounded corners. Previews use a tighter curve below 640px and the control radius above it. Avatars are circular. Playback reaches the viewport edges.
 
 ## Components
 
@@ -113,9 +113,9 @@ Search, its input and Save snap share the same rounded corners. Previews use a t
 - **Compact search.** Pair a flexible field with a 3rem minimum button. At 480px and below show the magnifier while keeping the Search label accessible.
 - **Library.** Use native disclosures with 54px minimum rows. Rotate the trailing chevron when open and align the expanded text with the label.
 - **Profile.** A filled gold bookmark indicates a saved name. Disable refresh during a request. Keep the empty story message separate from errors that offer a retry.
-- **Player.** Use the available height and respect safe areas. At 640px wide and 560px high or larger, center a dialog up to 31rem wide and the smaller of 95dvh and 62rem tall. In landscape up to 559px high, move controls to the left and hide the avatar and strip.
+- **Player.** Keep the controls inside safe areas. The entire left and right halves navigate. Hold to pause a video and drag down to close. Photos wait for navigation. Videos advance at the end.
 - **Position.** Use one segment per snap through 36 snaps, then a continuous fill. Keep the numeric position in the header.
-- **Save snap.** Center the action between the previous and next controls in portrait. Disable it while saving or when media fails. Show “Save started” when the download begins.
+- **Download.** Use a single white download glyph on a transparent 48px target at bottom left. Disable it while saving or when media fails.
 
 ## Do's and Don'ts
 
@@ -127,5 +127,5 @@ Search, its input and Save snap share the same rounded corners. Previews use a t
 
 ### Don't:
 
-- **Don't** crop a snap in playback or place the save button over the media.
+- **Don't** place labels or navigation arrows in the bottom overlay.
 - **Don't** hide the current snap number when the position strip disappears.

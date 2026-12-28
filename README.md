@@ -17,16 +17,17 @@
 
 ![SnapViewer showing the public story grid for the NBA account](docs/screenshots/home-desktop.webp)
 
-Search a Snapchat username, `@handle`, or profile link and watch the account's active public stories in a clean, full-screen player. Save the snaps you want to keep straight to your device.
+Search a Snapchat username, `@handle`, or profile link and watch the account's active public stories in a clean, full-screen player. Download individual snaps to your device or sign in by email to save to a private Supabase library.
 
-- **Story player** with progress markers, native video controls, fullscreen mode, and manual navigation by tap, swipe, or keyboard.
-- **Save snap** downloads the current image or video as a single file.
-- **Bookmarks and recent searches** stay in your browser.
+- **Story player** with full-screen playback, an optional fit view and tap, swipe and keyboard controls. Photos wait for a tap. Videos advance when they end.
+- **One download icon** saves to the device when signed out and to the private library when signed in. Open a saved snap for a device copy.
+- **Bookmarks** check for unwatched snaps when expanded. Watched IDs, recent searches and bookmarks stay in your browser.
+- **Profile details** include the photo, bio and latest profile update when a public profile has no active snaps. Dates and expiry times appear only when provided.
 - **Installable PWA.** Add it to a home screen; the app shell reopens offline.
-- **Private by design.** No accounts, analytics, tracking, or cloud storage.
+- **Private by design.** No analytics or tracking. Public viewing requires no account.
 - **Phone first.** Built for one hand and a 390 px screen, comfortable on desktop.
 
-## Screenshots
+## Screenshots from the earlier player layout
 
 | Desktop | Phone |
 | :---: | :---: |
@@ -80,6 +81,18 @@ Open <http://127.0.0.1:8080>. Set the two variables in `.env` first:
 
 For the production build run `npm run build` and `npm run preview` on port 4173.
 
+### Private library
+
+1. Apply the `private_snap_library` and `email_library_access` migrations in order. They create a new private `snap-library` bucket. Existing legacy files are separate.
+2. Enable email sign-in with email confirmation in Supabase Auth. Keep signups enabled for first-time access or create the account in advance. Use [Supabase email templates](https://supabase.com/docs/guides/auth/auth-email-passwordless) with `{{ .Token }}` in both signup and magic-link emails for numeric codes. The default service can email team addresses. Configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) for other addresses.
+3. Authorize the owner in the project's SQL editor. Keep real addresses outside this repository.
+
+```sql
+insert into public.snap_library_owners(email) values (lower('owner@example.com'));
+```
+
+Open **Saved snaps** and request a sign-in email. Enter the code or copy the unopened sign-in link into the same form. Only an authorized email session can list or upload files in its own account folder. Each file can be up to 50 MiB. Saving the same snap again leaves the existing copy in place.
+
 ### Edge Function
 
 Deploy `supabase/functions/cors-proxy` with the Supabase CLI or platform. Set one runtime variable, `SUPABASE_PUBLISHABLE_KEYS`, to a JSON object whose values are the keys the function should accept, for example `{"web":"sb_publishable_..."}`. Browser origins are allow-listed in `supabase/functions/cors-proxy/index.ts`. Add the origin you deploy to before release.
@@ -118,11 +131,11 @@ The app is static and deploys to any HTTPS host. It runs on [Cloudflare Pages](h
 | `F` | Fullscreen |
 | `Esc` | Exit fullscreen, then close the player |
 
-Swipe left or right to move between snaps and swipe down to close.
+Tap the right half for the next snap and the left half for the previous one. Hold a video to pause, release to resume, or swipe down to close. Horizontal swipes also navigate.
 
 ## Privacy
 
-Only the username you search is sent to the Edge Function. Snapchat serves the media directly to your browser and can see your device's IP address. Recent searches and bookmarks live in your browser's local storage, and each has a remove button. Downloads stay on your device. The app sends no activity events and writes nothing to a database.
+A search sends the selected username to the Edge Function. Expanding Bookmarks also checks those profiles. Snapchat serves media directly to your browser and can see your device's IP address. You can remove local searches and bookmarks individually and clear watched history under Recent searches. Signing in stores a session in the browser. Cloud saves send the selected media and filename to Supabase Storage. The app does not upload viewing history.
 
 ## Disclaimer
 

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { ImageOff, Play } from "lucide-react";
+import { Check, ImageOff, Play } from "lucide-react";
 import type { Story } from "@/utils/storyApi";
 
 interface ThumbnailGridProps {
   stories: Story[];
+  watched: string[];
   onSelect: (index: number) => void;
 }
 
@@ -49,12 +50,15 @@ function Preview({ story }: { story: Story }) {
   );
 }
 
-export default function ThumbnailGrid({ stories, onSelect }: ThumbnailGridProps) {
+export default function ThumbnailGrid({ stories, watched, onSelect }: ThumbnailGridProps) {
+  const seen = new Set(watched);
   return (
     <div className="thumbnails">
       {stories.map((story, i) => (
-        <button key={story.id} onClick={() => onSelect(i)} aria-label={"Open " + story.mediaType + " " + (i + 1)}>
+        <button key={story.id} onClick={() => onSelect(i)}
+          aria-label={"Open " + story.mediaType + " " + (i + 1) + (seen.has(story.id) ? ", watched" : "")}>
           <Preview key={story.mediaUrl} story={story} />
+          {seen.has(story.id) && <span className="watched-mark" aria-hidden><Check size={20} strokeWidth={3} /></span>}
         </button>
       ))}
     </div>

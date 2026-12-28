@@ -3,10 +3,14 @@ import { extractProfile } from "./profile.ts";
 
 const src = "https://cf-st.sc-cdn.net/snap";
 const item = { id: "abc_123", kind: "image", src };
-function fixture(items = [item], variant = "public") {
+function fixture(
+  items: Record<string, unknown>[] = [item],
+  variant = "public",
+  metadata = {},
+) {
   const row = "a:T4,🌎1:" + JSON.stringify([
     { kind: "user-profile", variant },
-    { variant, publicProfile: { username: "nba", title: "NBA" } },
+    { variant, publicProfile: { username: "nba", title: "NBA", ...metadata } },
     { playback: { kind: "story", sequence: { items: [item] } } },
     { playback: { kind: "story", snapPathBase: "/@nba", sequence: { items } } },
   ]) + "\n";
@@ -26,6 +30,50 @@ Deno.test("reads split chunks, ignores highlights and rejects private profiles",
   check(data?.stories.length === 2 && data.stories[1].mediaType === "video");
   check(extractProfile(fixture([]), "nba")?.stories.length === 0);
   check(extractProfile(fixture([item], "private"), "nba") === null);
+});
+
+Deno.test("returns an empty public profile with its photo, bio and real update time", () => {
+  const data = extractProfile(
+    fixture([], "public", {
+      bio: "  Basketball  ",
+      profilePictureUrl: src,
+      lastUpdateTimestampMs: "1798419275654",
+    }),
+    "nba",
+  );
+  check(data?.avatar === src && data.bio === "Basketball");
+  check(data?.updatedAtMs === 1798419275654 && !data.stories.length);
+});
+
+Deno.test("only attributes the latest snap time to its matching ID", () => {
+  const postedAtMs = 1798425188722;
+  const expiresAtMs = postedAtMs + 300000;
+  const data = extractProfile(
+    fixture(
+      [
+        item,
+        { ...item, id: "new", expiresAtMs },
+      ],
+      "public",
+      { activeStory: { lastSnapId: "new", postedAtMs } },
+    ),
+    "nba",
+  );
+  check(!data?.stories[0].postedAtMs);
+  check(
+    data?.stories[1].postedAtMs === postedAtMs &&
+      data.stories[1].expiresAtMs === expiresAtMs,
+  );
+  const invalid = extractProfile(
+    fixture([{ ...item, postedAtMs: "unknown" }], "public", {
+      bio: 4,
+      lastUpdateTimestampMs: "123",
+    }),
+    "nba",
+  );
+  check(
+    !invalid?.bio && !invalid?.updatedAtMs && !invalid?.stories[0].postedAtMs,
+  );
 });
 
 Deno.test("rejects unexpected sources, missing markup and mismatched users", () => {

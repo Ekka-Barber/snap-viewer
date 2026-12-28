@@ -1,78 +1,78 @@
-.player-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgb(5 5 4 / .94);
-}
-
 .player {
   position: fixed;
   inset: 0;
-  margin: auto;
-  width: 100%;
+  background: black;
+  --left: max(.875rem, env(safe-area-inset-left));
+  --right: max(.875rem, env(safe-area-inset-right));
   height: 100dvh;
-  background: #141413;
-  color: #fafaf5;
-  display: grid;
-  grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  width: 100%;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   outline: none;
   font-variant-numeric: tabular-nums;
 }
-
-.player-head, .player-foot {
-  display: flex;
-  align-items: center;
-}
-
-.player-head { padding: .625rem .625rem .75rem 1.125rem; }
-.player-head img { border-radius: 50%; margin-right: .75rem; object-fit: cover; aspect-ratio: 1; }
-.player-head h2 { flex: 1; min-width: 0; line-height: 1.3; font-size: .9375rem; font-weight: 650; overflow-wrap: anywhere; }
-.player-head small { display: block; font-size: .8125rem; font-weight: 470; color: var(--quiet); margin-top: .15rem; }
-.player-head svg { width: 21px; }
-.player button:focus-visible { outline-offset: -2px; }
-.player button.primary:focus-visible { outline-offset: 3px; }
-.position-strip { display: flex; gap: 3px; padding: 0 .75rem .625rem; }
-.position-strip span { flex: 1; height: 3px; border-radius: 3px; background: #53534c; }
-.position-strip .seen { background: #d0d0c8; }
-.position-strip .current, .continuous i { background: var(--gold); }
-.continuous i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  transition: width .18s var(--ease);
-}
 .frame {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-  position: relative;
-  background: black;
-  min-height: 0;
   grid-template: minmax(0,1fr) / minmax(0,1fr);
   touch-action: pinch-zoom;
 }
-.frame img, .frame video { width: 100%; height: 100%; object-fit: contain; min-height: 0; min-width: 0; }
-.frame img { cursor: pointer; user-select: none; }
-.save-error { position: absolute; bottom: 5rem; padding: .75rem 1rem; background: #191919; }
+.frame img, .frame video { width: 100%; height: 100%; object-fit: cover; cursor: pointer; user-select: none; }
+.frame.fit img, .frame.fit video { object-fit: contain; }
+.tap-zone { position: absolute; top: 0; bottom: 0; width: 50%; touch-action: pinch-zoom; }
+.tap-zone.left { left: 0; }
+.tap-zone.right { right: 0; }
+.player .resume { position: absolute; width: 64px; height: 64px; }
+.player .resume svg { width: 36px; height: 36px; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .65)); }
 .frame p { padding: 1.5rem; text-align: center; }
-.player-foot { justify-content: space-between; padding: .875rem 1rem 1rem; }
-.player-foot button { min-height: 48px; min-width: 48px; }
-.player-foot .save { width: min(11.5rem, 55%); padding-inline: .5rem; font-size: 1rem; }
-.player-foot button:disabled { cursor: default; }
-.player-foot > button:not(.primary) svg { width: 28px; height: 28px; }
-@media (min-width: 640px) and (min-height: 560px) {
-  .player { width: min(100%, 31rem); height: min(95dvh, 62rem); border-radius: 1.25rem; }
+.player-top, .player-bottom {
+  position: relative;
+  pointer-events: none;
+  padding-inline: var(--left) var(--right);
 }
-@media (orientation: landscape) and (max-height: 559px) {
-  .player {
-    grid-template: minmax(0, 1fr) auto / minmax(10.5rem, 26%) 1fr;
-    padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
-  }
-  .player-head { flex-wrap: wrap; align-content: center; justify-content: center; padding: .5rem; text-align: center; }
+.player-top {
+  padding-top: max(.75rem, env(safe-area-inset-top));
+  padding-bottom: 3rem;
+  background: linear-gradient(rgb(0 0 0 / .8), rgb(0 0 0 / .64) 58%, transparent);
+}
+.position-strip { display: flex; gap: 3px; margin-bottom: .5rem; }
+.position-strip span { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .38); }
+.position-strip .seen { background: #fff; }
+.position-strip i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gold);
+  transition: width .1s linear;
+}
+.player-head { display: flex; align-items: center; }
+.player-head img { border-radius: 50%; margin-right: .75rem; object-fit: cover; aspect-ratio: 1; }
+.player-head h2 { flex: 1; min-width: 0; line-height: 1.3; font-size: .9375rem; font-weight: 650; overflow-wrap: anywhere; }
+.player-head small { display: block; font-size: .8125rem; font-weight: 500; margin-top: .15rem; }
+.player svg { width: 21px; height: 21px; }
+.player button { pointer-events: auto; }
+.player button:focus-visible { outline-offset: -2px; }
+.player-bottom {
+  padding-top: 2rem;
+  padding-bottom: max(.625rem, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgb(0 0 0 / .62));
+}
+.player-bottom [role=alert] { background: #191919; padding: .625rem; margin: 0; }
+.player .save { width: 48px; height: 48px; background: transparent; }
+.player .save svg { width: 25px; height: 25px; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .75)); }
+@media (max-width: 379px) {
   .player-head img { display: none; }
-  .player-head h2 { flex-basis: 100%; }
-  .position-strip { display: none; }
-  .frame { grid-area: 1 / 2 / 3 / 3; }
-  .player-foot { flex-wrap: wrap; justify-content: center; padding: .5rem .75rem max(.5rem, env(safe-area-inset-bottom)); }
-  .player-foot .save { order: 1; width: 100%; gap: .375rem; font-size: .9375rem; }
 }
-.player:fullscreen { width: 100%; height: 100%; border-radius: 0; }
+@media (max-height: 480px) {
+  .player-top { padding-top: max(.375rem, env(safe-area-inset-top)); padding-bottom: 2rem; }
+  .player-bottom { padding-bottom: max(.25rem, env(safe-area-inset-bottom)); }
+}
+@media (min-width: 640px) {
+  .player { --left: max(1.5rem, env(safe-area-inset-left)); --right: max(1.5rem, env(safe-area-inset-right)); }
+  .player-head h2 { font-size: 1.0625rem; }
+  .player-top { padding-top: max(1.125rem, env(safe-area-inset-top)); }
+}

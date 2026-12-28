@@ -2,14 +2,19 @@ import { z } from "zod";
 
 const username = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,29}$/);
 const media = z.string().max(8192).regex(/^https:\/\/(?:[a-z0-9-]+\.)+sc-cdn\.net\//i).url();
+const timestamp = z.int().min(1e12).lt(1e13).optional();
 const profile = z.object({
   username,
   displayName: z.string().max(120),
   avatar: media.optional(),
+  bio: z.string().max(500).optional(),
+  updatedAtMs: timestamp,
   stories: z.array(z.object({
     id: z.string().regex(/^[\w-]{1,256}$/),
     mediaUrl: media,
     mediaType: z.enum(["video", "image"]),
+    postedAtMs: timestamp,
+    expiresAtMs: timestamp,
   })).max(500),
 });
 export type Story = z.infer<typeof profile>["stories"][number];

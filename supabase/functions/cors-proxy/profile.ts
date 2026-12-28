@@ -7,14 +7,39 @@ function media(url: unknown) {
   if (/^https:\/\/(?:[a-z0-9-]+\.)+sc-cdn\.net\//i.test(url)) return url;
 }
 
-function story(item: unknown) {
+function timestamp(value: unknown) {
+  if (typeof value === "string" && /^\d{13}$/.test(value)) {
+    value = Number(value);
+  }
+  if (
+    typeof value === "number" && Number.isSafeInteger(value) &&
+    value >= 1e12 && value < 1e13
+  ) return value;
+}
+
+function story(item: unknown, active: unknown) {
   if (
     !record(item) || typeof item.id !== "string" ||
     !/^[\w-]{1,256}$/.test(item.id)
   ) return;
   const mediaUrl = media(item.src);
   if (mediaUrl && (item.kind === "image" || item.kind === "video")) {
-    return { id: item.id, mediaType: item.kind, mediaUrl };
+    const latest = record(active) && active.lastSnapId === item.id
+      ? active
+      : undefined;
+    const postedAtMs = timestamp(item.postedAtMs) ??
+      timestamp(latest?.postedAtMs);
+    const expiresAtMs = timestamp(item.expiresAtMs) ??
+      timestamp(latest?.expiresAtMs);
+    return {
+      id: item.id,
+      mediaType: item.kind,
+      mediaUrl,
+      postedAtMs,
+      expiresAtMs: expiresAtMs && (!postedAtMs || expiresAtMs > postedAtMs)
+        ? expiresAtMs
+        : undefined,
+    };
   }
 }
 
@@ -86,7 +111,9 @@ export function extractProfile(html: string, username: string) {
   const profile = profiles[0];
   if (!profile) throw new Error("Unknown profile format");
   const items = sequences[0] ?? [];
-  const stories = items.map(story).filter((item) => item !== undefined);
+  const stories = items.map((item) => story(item, profile.activeStory)).filter((
+    item,
+  ) => item !== undefined);
   if (
     items.length > 500 || stories.length !== items.length ||
     (profile.activeStory && !stories.length)
@@ -98,7 +125,12 @@ export function extractProfile(html: string, username: string) {
     displayName: typeof profile.title === "string"
       ? profile.title.slice(0, 120)
       : username,
-    avatar: media(profile.profilePictureUrl),
+    avatar: media(profile.profilePictureUrl) ??
+      media(profile.squareHeroImageUrl),
+    bio: typeof profile.bio === "string"
+      ? profile.bio.trim().slice(0, 500) || undefined
+      : undefined,
+    updatedAtMs: timestamp(profile.lastUpdateTimestampMs),
     stories,
   };
 }

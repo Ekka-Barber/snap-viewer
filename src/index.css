@@ -132,6 +132,9 @@ h1 { font-size: 2.375rem; font-weight: 735; letter-spacing: -.035em; line-height
 .library p, .profile-row { margin-left: calc(21px + .75rem); }
 .library p { font-size: .90625rem; line-height: 1.6; margin-bottom: .875rem; }
 .profile-row { display: flex; align-items: center; }
+.profile-row small { flex-shrink: 0; margin-left: auto; color: var(--quiet); }
+.profile-row strong, .clear-watched { color: var(--gold); }
+.clear-watched { margin-left: calc(21px + .75rem); font-size: .90625rem; }
 .profile-row button:first-child {
   min-width: 0;
   flex: 1;
@@ -163,6 +166,12 @@ main:not([class]) { justify-content: center; align-items: flex-start; gap: 1rem;
 .profile button:last-child { margin-right: -.625rem; }
 .profile button svg { width: 21px; }
 .profile button:disabled svg { animation: refresh 1s linear infinite; }
+.empty-profile { margin-top: 2rem; }
+.empty-profile img { width: clamp(4rem, 19vw, 6rem); flex-shrink: 0; }
+.profile-details { max-width: 34rem; overflow-wrap: anywhere; }
+.profile-details [dir] { white-space: pre-line; color: inherit; margin-bottom: .75rem; }
+.profile-details time { font-variant-numeric: tabular-nums; }
+.profile-details .message { margin-top: 2.25rem; font-weight: 550; }
 @keyframes refresh { to { transform: rotate(360deg); } }
 .loading p { margin: 1rem 0 2rem; overflow-wrap: anywhere; }
 .thumbnails {
@@ -180,6 +189,12 @@ main:not([class]) { justify-content: center; align-items: flex-start; gap: 1rem;
   font-variant-numeric: tabular-nums;
 }
 .thumbnails button:focus-visible { outline-offset: -4px; }
+.watched-mark {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: .5rem .625rem 1.5rem;
+  background: linear-gradient(rgb(0 0 0 / .78), transparent);
+}
 .thumbnails :is(video,img) { width: 100%; height: 100%; object-fit: cover; }
 .clip-time {
   position: absolute;
